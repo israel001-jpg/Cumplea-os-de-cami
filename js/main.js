@@ -15,7 +15,16 @@
   function opt(v, d) { return v === undefined || v === null ? d : v; }
   function rand(a, b) { return a + Math.random() * (b - a); }
 
-  // Siempre empezar desde la portada
+  // Siempre empezar desde la portada, salvo que el navegador (p. ej. Safari en iPhone) recargue la pestaña a medio recorrido
+  var RESUME_KEY = 'cami-scroll';
+  var resumeY = 0;
+  try { resumeY = parseInt(sessionStorage.getItem(RESUME_KEY), 10) || 0; } catch (e) { /* sin sessionStorage */ }
+  var canSave = false;
+  var saveTimer = 0;
+  function saveScroll() {
+    try { sessionStorage.setItem(RESUME_KEY, String(Math.round(window.pageYOffset))); } catch (e) { /* sin sessionStorage */ }
+  }
+
   if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
   window.scrollTo(0, 0);
 
@@ -108,6 +117,10 @@
     ticking = false;
     var max = root.scrollHeight - vh;
     root.style.setProperty('--scroll', max > 0 ? (window.pageYOffset / max).toFixed(4) : 0);
+    if (canSave) {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveScroll, 250);
+    }
 
     tracked.forEach(function (el) {
       var r = el.getBoundingClientRect();
@@ -414,10 +427,26 @@
   }
 
   // Bloquea el scroll hasta tocar "Empieza aquí" (así arranca la música), solo si el botón se ve completo.
-  if (startBtn && startFits()) { body.classList.add('is-locked'); }
+  if (startBtn && !resumeY && startFits()) { body.classList.add('is-locked'); }
 
   function unlockIfNeeded() {
     if (!started && !startFits()) { body.classList.remove('is-locked'); }
+  }
+
+  function resumeAfterReload() {
+    if (resumeY > 0) {
+      started = true;
+      body.classList.remove('is-locked');
+      window.scrollTo(0, Math.min(resumeY, root.scrollHeight - window.innerHeight));
+      // La música no puede arrancar sola tras recargar: se deja el botón listo para tocarlo
+      if (audio && musicBtn) {
+        musicBtn.hidden = false;
+        musicBtn.classList.add('is-paused');
+        musicBtn.setAttribute('aria-pressed', 'false');
+        musicBtn.setAttribute('aria-label', 'Reproducir la música');
+      }
+    }
+    canSave = true;
   }
 
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
@@ -425,6 +454,7 @@
     requestAnimationFrame(function () {
       body.classList.add('is-ready');
       measure();
+      resumeAfterReload();
       update();
       unlockIfNeeded();
     });

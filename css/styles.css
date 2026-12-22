@@ -65,6 +65,11 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* En celulares el grano casi no se nota y es una capa extra sobre toda la pantalla */
+@media (hover: none) and (pointer: coarse) {
+  body::after { display: none; }
+}
+
 body.is-locked,
 body.has-modal { overflow: hidden; }
 
@@ -1032,28 +1037,19 @@ p { margin: 0 0 1em; }
 }
 .luz__sticky::before { top: 0; background: linear-gradient(var(--night), rgba(27, 17, 21, 0)); }
 .luz__sticky::after { bottom: 0; background: linear-gradient(rgba(27, 17, 21, 0), var(--night)); }
+/* Del tamaño de la pantalla (no más grandes): capas gigantes con máscara hacían que Safari en iPhone se quedara sin memoria y recargara la página */
 .luz__glow {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 150vmax;
-  height: 150vmax;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 214, 160, .5) 0%, rgba(236, 150, 140, .24) 28%, rgba(27, 17, 21, 0) 60%);
-  transform: translate(-50%, -50%) scale(calc(.12 + var(--p, 0) * 1.05));
+  inset: 0;
+  background: radial-gradient(circle calc(106vmax * (.12 + var(--p, 0) * 1.05)) at 50% 50%, rgba(255, 214, 160, .5) 0%, rgba(236, 150, 140, .24) 28%, rgba(27, 17, 21, 0) 60%);
   opacity: calc(.35 + var(--p, 0) * .65);
 }
 .luz__rays {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 220vmax;
-  height: 220vmax;
-  border-radius: 50%;
-  background: repeating-conic-gradient(from 0deg, rgba(255, 230, 190, .08) 0deg 5deg, rgba(255, 230, 190, 0) 5deg 16deg);
-  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 52%);
-  mask-image: radial-gradient(circle, #000 0%, transparent 52%);
-  transform: translate(-50%, -50%) rotate(calc(var(--p, 0) * 70deg));
+  inset: 0;
+  background: repeating-conic-gradient(from calc(var(--p, 0) * 70deg) at 50% 50%, rgba(255, 230, 190, .08) 0deg 5deg, rgba(255, 230, 190, 0) 5deg 16deg);
+  -webkit-mask-image: radial-gradient(circle 81vmax at 50% 50%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle 81vmax at 50% 50%, #000 0%, transparent 100%);
   opacity: var(--p, 0);
 }
 .luz__dust { position: absolute; inset: 0; }
