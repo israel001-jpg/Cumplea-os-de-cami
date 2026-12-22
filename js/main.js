@@ -175,9 +175,29 @@
   if (story && 'IntersectionObserver' in window) {
     var medias = $$('.media', story);
     var steps = $$('.step', story);
+    var storyVideo = $('video', story);
+    var storyVisible = false;
+
+    function updateStoryVideo() {
+      if (!storyVideo) { return; }
+      var videoMedia = storyVideo.closest('.media');
+      if (storyVisible && !document.hidden && videoMedia.classList.contains('is-active')) {
+        var playback = storyVideo.play();
+        if (playback && typeof playback.catch === 'function') {
+          playback.catch(function (e) {
+            if (e.name !== 'AbortError') { console.warn('No se pudo reproducir el video.', e); }
+          });
+        }
+      } else {
+        storyVideo.pause();
+      }
+    }
+
+    if (storyVideo) { storyVideo.pause(); }
     var setStep = function (i) {
       medias.forEach(function (m) { m.classList.toggle('is-active', m.getAttribute('data-media') === i); });
       steps.forEach(function (s) { s.classList.toggle('is-active', s.getAttribute('data-step') === i); });
+      updateStoryVideo();
     };
     var so = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -185,6 +205,23 @@
       });
     }, { rootMargin: '0px 0px -28% 0px' });
     steps.forEach(function (s) { so.observe($('.step__card', s)); });
+    var storyObserver = new IntersectionObserver(function (entries) {
+      storyVisible = entries[0].isIntersecting;
+      updateStoryVideo();
+    });
+    storyObserver.observe(story);
+    document.addEventListener('visibilitychange', updateStoryVideo);
+  }
+
+  if ('IntersectionObserver' in window) {
+    var animationObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+      });
+    }, { rootMargin: '100px 0px' });
+    $$('.hero, .luz, .piedra, .sorpresa').forEach(function (section) {
+      animationObserver.observe(section);
+    });
   }
 
   /* ---------- Decoración: corazones flotando y polvo de luz ---------- */

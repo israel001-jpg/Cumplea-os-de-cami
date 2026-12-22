@@ -73,6 +73,8 @@ body::after {
 body.is-locked,
 body.has-modal { overflow: hidden; }
 
+.js .is-offscreen * { animation-play-state: paused !important; }
+
 [hidden] { display: none !important; }
 
 img { display: block; max-width: 100%; }
