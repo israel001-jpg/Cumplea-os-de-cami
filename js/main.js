@@ -340,16 +340,57 @@
     var ducked = false;
     var fadeId = 0;
     var MAX_VOL = 0.75;
+    var AUDIO_POSITION_KEY = 'cami-audio-position';
+    var savedPosition = 0;
+    var positionReady = false;
+    var positionStorageAvailable = true;
 
     if (!ok) { return { play: function () {}, pause: function () {}, duck: function () {}, restore: function () {} }; }
 
     audio.addEventListener('error', function () { ok = false; musicBtn.hidden = true; });
+
+    try {
+      savedPosition = Number(sessionStorage.getItem(AUDIO_POSITION_KEY));
+      if (!isFinite(savedPosition) || savedPosition < 0) { savedPosition = 0; }
+    } catch (e) {
+      positionStorageAvailable = false;
+      console.warn('No se pudo recuperar la posición de la música.', e);
+    }
+
+    function savePosition() {
+      if (!positionReady || !positionStorageAvailable || !isFinite(audio.currentTime)) { return; }
+      try {
+        sessionStorage.setItem(AUDIO_POSITION_KEY, String(audio.currentTime));
+      } catch (e) {
+        positionStorageAvailable = false;
+        console.warn('No se pudo guardar la posición de la música.', e);
+      }
+    }
+
+    function restorePosition() {
+      if (positionReady) { return; }
+      if (savedPosition > 0 && isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = Math.min(savedPosition, Math.max(0, audio.duration - 0.1));
+      }
+      positionReady = true;
+    }
 
     function setUI(on) {
       musicBtn.classList.toggle('is-paused', !on);
       musicBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       musicBtn.setAttribute('aria-label', on ? 'Pausar la música' : 'Reproducir la música');
     }
+
+    if (savedPosition > 0) {
+      musicBtn.hidden = false;
+      setUI(false);
+      toast('Toca el botón de música para continuar la canción.');
+    }
+    audio.addEventListener('loadedmetadata', restorePosition);
+    audio.addEventListener('timeupdate', savePosition);
+    audio.addEventListener('pause', savePosition);
+    window.addEventListener('pagehide', savePosition);
+    if (audio.readyState >= 1) { restorePosition(); }
 
     function fade(to, ms, done) {
       cancelAnimationFrame(fadeId);
@@ -439,7 +480,7 @@
       body.classList.remove('is-locked');
       window.scrollTo(0, Math.min(resumeY, root.scrollHeight - window.innerHeight));
       // La música no puede arrancar sola tras recargar: se deja el botón listo para tocarlo
-      if (audio && musicBtn) {
+      if (audio && musicBtn && audio.paused) {
         musicBtn.hidden = false;
         musicBtn.classList.add('is-paused');
         musicBtn.setAttribute('aria-pressed', 'false');
