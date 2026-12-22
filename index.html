@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Felices 20, Cami </title>
+  <meta name="description" content="Un recuerdo para celebrar quién eres, cómo empezó todo y lo mucho que te amo.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fbf3ee">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Felices 20, Cami ❤️">
+  <meta property="og:description" content="Un recuerdo para celebrar quién eres, cómo empezó todo y lo mucho que te amo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // Si una foto no existe, prueba otras extensiones (.jpeg, .png...) y al final muestra un marco con el nombre de la foto que falta.
+    window.fotoFallback = function (img) {
+      var exts = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
+      var m = (img.getAttribute('src') || '').match(/^(.*)\.([A-Za-z0-9]+)$/);
+      if (m) {
+        var tried = (img.getAttribute('data-tried') || m[2]).split(',');
+        if (tried.indexOf(m[2]) < 0) { tried.push(m[2]); }
+        for (var i = 0; i < exts.length; i++) {
+          if (tried.indexOf(exts[i]) < 0) {
+            tried.push(exts[i]);
+            img.setAttribute('data-tried', tried.join(','));
+            img.src = m[1] + '.' + exts[i];
+            return;
+          }
+        }
+      }
+      img.onerror = null;
+      img.classList.add('is-placeholder');
+      var label = img.getAttribute('data-ph') || img.alt || 'Tu foto aquí';
+      var words = label.split(' '), lines = [], line = '';
+      for (var j = 0; j < words.length; j++) {
+        if ((line + ' ' + words[j]).trim().length > 20) { lines.push(line.trim()); line = words[j]; } else { line += ' ' + words[j]; }
+      }
+      lines.push(line.trim());
+      var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+      var tspans = lines.map(function (l, k) { return '<tspan x="200" dy="' + (k ? 34 : 0) + '">' + esc(l) + '</tspan>'; }).join('');
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe6e3"/><stop offset="1" stop-color="#efc4c4"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><path transform="translate(159 140) scale(3.4)" fill="#fff" opacity=".85" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/><text x="200" y="300" font-family="Georgia, serif" font-size="26" fill="#943f53" text-anchor="middle">' + tspans + '</text></svg>';
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    };
+  </script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Recursos SVG compartidos (velas y corazón de piedra) -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+        <rect width="12" height="12" fill="#f2a3b3"/>
+        <rect width="6" height="12" fill="#fffaf6"/>
+      </pattern>
+      <radialGradient id="stoneFill" cx="38%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#cdc7c3"/>
+        <stop offset=".45" stop-color="#9b938f"/>
+        <stop offset="1" stop-color="#5b5451"/>
+      </radialGradient>
+      <pattern id="speckles" width="26" height="26" patternUnits="userSpaceOnUse">
+        <circle cx="4" cy="6" r="1.3" fill="#423b39" opacity=".5"/>
+        <circle cx="17" cy="3" r=".9" fill="#fff" opacity=".35"/>
+        <circle cx="12" cy="15" r="1.6" fill="#423b39" opacity=".35"/>
+        <circle cx="22" cy="20" r="1" fill="#fff" opacity=".3"/>
+        <circle cx="6" cy="22" r=".8" fill="#2f2a29" opacity=".5"/>
+      </pattern>
+      <radialGradient id="loveFill" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#ffb8c5"/>
+        <stop offset=".5" stop-color="#e8506f"/>
+        <stop offset="1" stop-color="#a51d3d"/>
+      </radialGradient>
+      <path id="heartShape" d="M100 184 C92 176 12 120 6 70 C1 34 26 8 56 8 C76 8 92 20 100 38 C108 20 124 8 144 8 C174 8 199 34 194 70 C188 120 108 176 100 184 Z"/>
+      <clipPath id="halfLeft"><polygon points="0,0 100,0 100,38 92,62 108,84 95,108 106,130 97,152 102,170 100,184 100,200 0,200"/></clipPath>
+      <clipPath id="halfRight"><polygon points="100,0 200,0 200,200 100,200 100,184 102,170 97,152 106,130 95,108 108,84 92,62 100,38"/></clipPath>
+    </defs>
+  </svg>
+
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+  <button class="music" id="music" type="button" aria-label="Pausar la música" aria-pressed="true" hidden>
+    <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="audio" src="musica/bendita-tu-luz.mp3" preload="auto" loop></audio>
+
+  <main>
+
+    <!-- ============ 1. PORTADA ============ -->
+    <section class="hero" id="inicio" data-progress="exit">
+      <div class="hero__hearts" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <div class="hero__photo">
+          <div class="hero__frame">
+            <img src="fotos/01-portada.jpeg" alt="Camila sonriendo" data-ph="Foto de Camila sonriendo" fetchpriority="high" decoding="async" onerror="fotoFallback(this)">
+          </div>
+          <div class="badge" aria-hidden="true">
+            <svg class="badge__ring" viewBox="0 0 120 120">
+              <path id="badgeCircle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" fill="none"/>
+              <text><textPath href="#badgeCircle" textLength="268" lengthAdjust="spacing">FELICES 20 ✦ CAMI ✦ FELICES 20 ✦ CAMI ✦</textPath></text>
+            </svg>
+            <span class="badge__num">20</span>
+          </div>
+        </div>
+
+        <div class="hero__text">
+          <h1 class="hero__title">
+            <span class="hero__felices" data-split>Felices 20,</span>
+            <span class="hero__cami">Cami</span>
+          </h1>
+          <p class="hero__date"><time datetime="2026-12-23">23 de diciembre de 2026</time></p>
+          <p class="hero__sub">Un pedacito de nuestra historia para celebrar quien eres y todo lo bonito que te espera.</p>
+          <button class="btn btn--primary hero__start" id="start" type="button">
+            Empieza aquí
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CARTA: Hoy empiezan tus 20 ============ -->
+    <section class="carta" id="carta" data-progress="pin">
+      <div class="carta__sticky">
+        <span class="carta__twenty" aria-hidden="true">20</span>
+        <div class="carta__inner">
+          <p class="carta__hello reveal">Para ti, Cami</p>
+          <p class="carta__text" data-words>Hoy empiezan tus 20, y quiero que sepas que van a ser <em>muy especiales</em>. No solo porque voy a estar a tu lado para cuidarte, amarte y respetarte, sino porque sé que vas a disfrutar muchísimo de tu vida, vas a vivir momentos inolvidables y te esperan experiencias increíbles en esta nueva etapa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. CÓMO EMPEZÓ TODO ============ -->
+    <header class="chapter chapter--1" id="como-empezo" data-progress="pin">
+      <div class="chapter__page">
+        <span class="chapter__num" aria-hidden="true">I</span>
+        <p class="eyebrow reveal">Capítulo uno</p>
+        <h2 class="chapter__title" data-lines>
+          <span class="ln"><span>Cómo empezó</span></span>
+          <span class="ln"><span><em>todo</em></span></span>
+        </h2>
+        <span class="chapter__thread" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <section class="story" aria-label="Cómo empezó todo">
+      <div class="story__media">
+        <figure class="media media--photo is-active" data-media="0">
+          <img src="fotos/02-primera-foto.jpeg" alt="Nuestra primera foto juntos" data-ph="Su primera foto juntos" loading="lazy" decoding="async" onerror="fotoFallback(this)">
+          <figcaption class="media__note">nuestra primera foto ♡</figcaption>
+        </figure>
+        <figure class="media media--phone" data-media="1">
+          <div class="phone">
+            <img src="fotos/03-primeras-platicas.jpeg" alt="Captura de nuestras primeras pláticas" data-ph="Captura de sus primeras pláticas" loading="lazy" decoding="async" onerror="fotoFallback(this)">
+          </div>
+          <figcaption class="media__note">Mi persona especial ♡</figcaption>
+        </figure>
+        <figure class="media media--photo" data-media="2">
+          <video src="fotos/04-de-ese-entonces.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Un video nuestro de ese entonces"></video>
+          <figcaption class="media__note">Contigo todo es distinto</figcaption>
+        </figure>
+      </div>
+
+      <div class="story__steps">
+        <article class="step is-active" data-step="0">
+          <div class="step__card">
+            <p class="step__kicker">El Tochito</p>
+            <p>Nunca se me va a olvidar el día que me prestaste tus banderas por primera vez...</p>
+          </div>
+        </article>
+        <article class="step" data-step="1">
+          <div class="step__card">
+            <p>Yo sabia que tú eras <em>la indicada</em>.</p>
+            <p> Desde el día que llegaste a abrazarme en aquel partido de tochito,
+               desde ese momento supe que tú ibas a ser mi novia y la persona más especial de mi vida.</p>
+
+          </div>
+        </article>
+        <article class="step" data-step="2">
+          <div class="step__card">
+            <p class="step__kicker">los pequeños momentos</p>
+            <p> Contigo no hace falta grandes planes para pasarla increíble. Basta una plática, una risa
+            o simplemente caminar juntos para que el dia valga la pena.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 3. LA CAMILA QUE ADMIRO ============ -->
+    <header class="chapter chapter--2" id="la-camila-que-admiro" data-progress="pin">
+      <div class="chapter__page">
+        <span class="chapter__num" aria-hidden="true">II</span>
+        <p class="eyebrow reveal">Capítulo dos</p>
+        <h2 class="chapter__title" data-lines>
+          <span class="ln"><span>La Camila</span></span>
+          <span class="ln"><span>que <em>admiro</em></span></span>
+        </h2>
+        <span class="chapter__thread" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <section class="hs" data-progress="pin" aria-label="La Camila que admiro">
+      <div class="hs__sticky">
+        <div class="hs__track">
+
+          <div class="panel panel--intro">
+            <p class="panel__big reveal">Eres una niña <em>muy inteligente</em> y, en este tiempo que llevo conociéndote, te has demostrado a ti misma todo lo que eres capaz de lograr.</p>
+            <p class="panel__hint" aria-hidden="true">sigue bajando <span>→</span></p>
+          </div>
+
+          <div class="panel panel--prepa">
+            <figure class="panel__photo reveal" data-reveal="zoom" style="rotate: -4deg">
+              <img src="fotos/05-prepa.jpeg" alt="Camila en la prepa" data-ph="Foto de Camila en la prepa" decoding="async" onerror="fotoFallback(this)">
+              <figcaption>la prepa</figcaption>
+            </figure>
+            <div class="panel__text">
+              <p class="panel__label reveal">Antes</p>
+              <p class="reveal" style="--d:.15s">Tal vez en la prepa no te gustaba tanto la escuela pero era simplemente porque todavía no encontrabas algo que <em>te apasionara de verdad</em>.</p>
+            </div>
+          </div>
+
+          <div class="panel panel--psi" data-io>
+            <figure class="panel__photo reveal" data-reveal="zoom" style="rotate: 3deg">
+              <img src="fotos/06-psicologia.jpeg" alt="Camila estudiando psicología" data-ph="Foto de Camila estudiando o en la universidad" decoding="async" onerror="fotoFallback(this)">
+              <figcaption>psicología ♡</figcaption>
+            </figure>
+            <div class="panel__text">
+              <svg class="psi" viewBox="0 0 120 140" aria-hidden="true">
+                <path class="draw" style="--dd:.2s" d="M60 6 L60 128"/>
+                <path class="draw" style="--dd:.7s" d="M18 22 C18 84 102 84 102 22"/>
+                <path class="draw" style="--dd:1.3s" d="M42 128 L78 128"/>
+              </svg>
+              <p class="panel__label reveal">Ahora</p>
+              <p class="reveal" style="--d:.15s">Que sabes muy bien lo que quieres y estás siguiendo tu camino en la psicología, me has mostrado a una Camila diferente:</p>
+              <p class="traits">
+                <span class="reveal" style="--d:.45s">entregada,</span>
+                <span class="reveal" style="--d:.75s">motivada</span>
+                <span class="reveal" style="--d:1.05s">y feliz con lo que hace.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="panel panel--orgullo">
+            <figure class="panel__photo reveal" data-reveal="zoom" style="rotate: -2deg">
+              <img src="fotos/07-orgullo.jpeg" alt="Camila feliz logrando una meta" data-ph="Foto de Camila logrando una meta o riéndose feliz" decoding="async" onerror="fotoFallback(this)">
+              <figcaption>mi orgullo</figcaption>
+            </figure>
+            <p class="panel__big reveal" style="--d:.2s">No te imaginas lo <span class="underline">orgulloso<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path class="draw" d="M4 15 C50 6 120 4 196 10 M24 20 C80 14 140 14 178 18"/></svg></span> que estoy de ti y de la mujer en la que te estás convirtiendo.</p>
+          </div>
+
+        </div>
+        <div class="hs__bar" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- ============ 4. CORAZÓN NOBLE ============ -->
+    <header class="chapter chapter--3" id="corazon-noble" data-progress="pin">
+      <div class="chapter__page">
+        <span class="chapter__num" aria-hidden="true">III</span>
+        <p class="eyebrow reveal">Capítulo tres</p>
+        <h2 class="chapter__title" data-lines>
+          <span class="ln"><span>Corazón</span></span>
+          <span class="ln"><span><em>noble</em></span></span>
+        </h2>
+        <span class="chapter__thread" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <section class="statement">
+      <p class="statement__text reveal" data-reveal="blur">En este año me han pasado muchísimas cosas, pero sin duda lo más valioso de todo</p>
+      <p class="statement__you reveal" data-reveal="zoom" style="--d:.5s">has sido tú.</p>
+    </section>
+
+    <section class="luz" data-progress="pin" aria-label="Bendito sea el día">
+      <div class="luz__sticky">
+        <div class="luz__glow" aria-hidden="true"></div>
+        <div class="luz__rays" aria-hidden="true"></div>
+        <div class="luz__dust" aria-hidden="true"></div>
+        <p class="luz__lines">
+          <span class="luz__line" style="--k:0">bendito  <em>Dios</em> por encontrarnos,</span>
+          <span class="luz__line" style="--k:1">Bendito <em> la luz</em> por cruzar nuestros caminos</span>
+          <span class="luz__line" style="--k:2">y bendita sea <em>tu mamá</em> por haber criado a una niña tan linda y preciosa.</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="amor" data-progress="view">
+      <p class="amor__text" data-words style="--w0:.16; --w1:.52">Gracias a ti pude conocer lo que es el amor, pude conocer a Camila tal como es: alguien tan linda con todo el mundo, amorosa, que le encanta ayudar a los demás…</p>
+    </section>
+
+    <section class="piedra" data-progress="pin" aria-label="Corazón de piedra">
+      <div class="piedra__sticky">
+        <p class="piedra__top">…y que, aunque antes te costaba abrirte y mostrar <em>“cómo eras”</em>,</p>
+        <div class="piedra__heart">
+          <svg viewBox="0 0 200 192" role="img" aria-label="Un corazón de piedra que se rompe y deja ver un corazón rosa">
+            <g class="love">
+              <g class="love__beat">
+                <use href="#heartShape" fill="url(#loveFill)"/>
+                <ellipse cx="60" cy="48" rx="22" ry="11" fill="#fff" opacity=".35" transform="rotate(-32 60 48)"/>
+              </g>
+            </g>
+            <g class="stone-shake">
+              <g class="stone stone--l" clip-path="url(#halfLeft)">
+                <use href="#heartShape" fill="url(#stoneFill)"/>
+                <use href="#heartShape" fill="url(#speckles)"/>
+                <use href="#heartShape" fill="none" stroke="#4b4442" stroke-width="3"/>
+                <path class="crack draw" d="M100 38 L92 62 L108 84 L95 108 L106 130 L97 152 L102 170 L100 184"/>
+                <path class="crack draw" d="M92 62 L72 70 L60 90"/>
+                <path class="crack draw" d="M72 70 L48 63"/>
+                <path class="crack draw" d="M95 108 L76 120 L70 140"/>
+              </g>
+              <g class="stone stone--r" clip-path="url(#halfRight)">
+                <use href="#heartShape" fill="url(#stoneFill)"/>
+                <use href="#heartShape" fill="url(#speckles)"/>
+                <use href="#heartShape" fill="none" stroke="#4b4442" stroke-width="3"/>
+                <path class="crack draw" d="M100 38 L92 62 L108 84 L95 108 L106 130 L97 152 L102 170 L100 184"/>
+                <path class="crack draw" d="M108 84 L130 92 L146 112"/>
+                <path class="crack draw" d="M130 92 L152 84"/>
+                <path class="crack draw" d="M106 130 L124 140 L128 156"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <p class="piedra__bottom">en realidad tienes el <span class="script">corazón más noble</span> que existe.</p>
+      </div>
+    </section>
+
+    <section class="gallery" aria-label="Nuestros momentos">
+      <p class="eyebrow reveal">Nuestros momentos</p>
+      <h3 class="gallery__title reveal" style="--d:.1s">pedacitos de nosotros</h3>
+      <div class="polaroids" data-io>
+        <figure class="polaroid" style="--r:-5deg; --fr:-28deg; --fx:-30vw; --d:.05s" tabindex="0" role="button" aria-label="Ver foto: nuestras citas">
+          <img src="fotos/08-polaroid-citas.jpeg" alt="nuestras cita mas bellaka" data-ph="Foto de nuestras cita mas bellaka" loading="lazy" decoding="async" onerror="fotoFallback(this)">
+          <figcaption>nuestras cita mas bellaka</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:4deg; --fr:24deg; --fx:20vw; --d:.25s" tabindex="0" role="button" aria-label="Ver foto: comiendo rico">
+          <img src="fotos/09-polaroid-comiendo.jpeg" alt="momentos creativos" data-ph="Foto de momentos creativos" loading="lazy" decoding="async" onerror="fotoFallback(this)">
+          <figcaption>momentos creativos</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:3deg; --fr:-20deg; --fx:-18vw; --d:.45s" tabindex="0" role="button" aria-label="Ver foto: lo de todos los días">
+          <img src="fotos/10-polaroid-cotidiano.jpeg" alt="siendo nosotros" data-ph="Foto de siendo nosotros" loading="lazy" decoding="async" onerror="fotoFallback(this)">
+          <figcaption>siendo nosotros</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:-4deg; --fr:30deg; --fx:26vw; --d:.65s" tabindex="0" role="button" aria-label="Ver foto: con tu familia">
+          <img src="fotos/11-polaroid-familia.jpeg" alt="Con tu familia" data-ph="Foto con tu familia" loading="lazy" decoding="async" onerror="fotoFallback(this)">
+          <figcaption>con tu familia</figcaption>
+        </figure>
+      </div>
+      <p class="gallery__tip reveal">toca una foto para verla en grande</p>
+    </section>
+
+    <!-- ============ 5. PROMESA PARA TUS 20 ============ -->
+    <header class="chapter chapter--4" id="promesa" data-progress="pin">
+      <div class="chapter__page">
+        <span class="chapter__num" aria-hidden="true">IV</span>
+        <p class="eyebrow reveal">Capítulo cuatro</p>
+        <h2 class="chapter__title" data-lines>
+          <span class="ln"><span>Promesa para</span></span>
+          <span class="ln"><span><em>tus 20</em></span></span>
+        </h2>
+        <span class="chapter__thread" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <section class="rc" data-progress="pin" aria-label="Gracias por quedarte conmigo">
+      <div class="rc__sticky">
+        <figure class="rc__photo">
+          <img class="rc__bg" src="fotos/12-promesa.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="fotoFallback(this)">
+          <img class="rc__main" src="fotos/12-promesa.jpeg" alt="Nosotros dos abrazados" data-ph="Foto de ustedes dos abrazados o de la mano" loading="lazy" decoding="async" onerror="fotoFallback(this)">
+        </figure>
+        <p class="rc__hint" aria-hidden="true">nosotros ♡</p>
+        <div class="rc__text">
+          <p class="rc__line">Gracias por quedarte conmigo,</p>
+          <p class="rc__names">
+            <span style="--k:0">mi novia,</span>
+            <span style="--k:1">mi amorcito,</span>
+            <span style="--k:2">mi chiquilla hermosa.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="promesas">
+      <p class="promesa reveal">Admiro muchísimo quién eres, sé que vas a lograr <em>cosas muy grandes</em> y espero estar contigo celebrando cada una de tus metas.</p>
+      <p class="promesa reveal">Tienes totalmente mi apoyo en cada decisión que te propongas; siempre voy a estar para ti <em>en las buenas y en las malas</em>,</p>
+      <p class="promesa promesa--love" data-io>
+        <span class="promesa__heart" aria-hidden="true">
+          <svg viewBox="0 0 100 92"><path class="draw" d="M50 84 C18 62 4 44 8 25 C12 8 35 4 46 22 L50 29 L54 22 C65 4 88 8 92 25 C96 44 82 62 50 84 Z"/></svg>
+        </span>
+        <span class="promesa__love">porque te amo con todo mi corazón.</span>
+      </p>
+    </section>
+
+    <section class="final" id="final">
+      <blockquote class="final__quote">
+        <p class="final__big" data-lines>
+          <span class="ln"><span>“Esto apenas</span></span>
+          <span class="ln"><span>es el comienzo.</span></span>
+        </p>
+        <p class="final__text reveal" style="--d:.4s">Gracias por llegar a mi vida y enseñarme lo bonito que es amar.</p>
+        <p class="final__cami reveal" data-reveal="zoom" style="--d:.8s">¡Felices 20, <span class="nowrap">Cami! ❤️”</span></p>
+      </blockquote>
+      <p class="firma" data-io>Con todo mi amor, <span class="firma__name">Is</span></p>
+    </section>
+
+    <!-- ============ SORPRESA ============ -->
+    <section class="sorpresa" id="sorpresa">
+      <p class="eyebrow reveal">Una última cosa…</p>
+      <h2 class="sorpresa__title reveal" style="--d:.15s">Tengo una sorpresa para ti</h2>
+
+      <div class="gift-stage" id="giftStage">
+        <button class="gift reveal" data-reveal="zoom" style="--d:.3s" id="gift" type="button" aria-label="Abrir la sorpresa">
+          <span class="gift__inner">
+            <span class="gift__lid"><span class="gift__bow"></span></span>
+            <span class="gift__box"></span>
+          </span>
+        </button>
+        <p class="gift__hint">Toca el regalo 🎁</p>
+      </div>
+
+      <div class="cake-stage" id="cakeStage" hidden>
+        <p class="cake__title">Pide un deseo…</p>
+        <div class="cake" id="cake">
+          <div class="candles">
+            <button class="candle" type="button" aria-label="Soplar la vela del 2">
+              <span class="flame" aria-hidden="true"></span>
+              <span class="smoke" aria-hidden="true"></span>
+              <span class="wick" aria-hidden="true"></span>
+              <svg viewBox="0 0 64 96" aria-hidden="true">
+                <path class="candle__edge" d="M13 31 C13 6 51 6 51 30 C51 47 26 58 14 82 L52 82"/>
+                <path class="candle__body" d="M13 31 C13 6 51 6 51 30 C51 47 26 58 14 82 L52 82"/>
+              </svg>
+            </button>
+            <button class="candle" type="button" aria-label="Soplar la vela del 0">
+              <span class="flame" aria-hidden="true"></span>
+              <span class="smoke" aria-hidden="true"></span>
+              <span class="wick" aria-hidden="true"></span>
+              <svg viewBox="0 0 64 96" aria-hidden="true">
+                <ellipse class="candle__edge" cx="32" cy="47" rx="19" ry="36"/>
+                <ellipse class="candle__body" cx="32" cy="47" rx="19" ry="36"/>
+              </svg>
+            </button>
+          </div>
+          <div class="cake__body">
+            <svg class="cake__icing" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 0 H300 V22 Q292 22 291 30 Q289 46 281 46 Q273 46 272 31 Q271 22 260 22 H238 Q229 22 228 34 Q227 56 217 56 Q207 56 206 34 Q205 22 195 22 H172 Q164 22 163 29 Q162 40 154 40 Q146 40 145 29 Q144 22 134 22 H110 Q101 22 100 36 Q99 52 89 52 Q79 52 78 36 Q77 22 67 22 H47 Q39 22 38 30 Q37 43 29 43 Q21 43 20 30 Q19 22 9 22 H0 Z"/>
+            </svg>
+            <span class="cake__sprinkles" aria-hidden="true"></span>
+          </div>
+          <div class="cake__plate" aria-hidden="true"></div>
+        </div>
+        
+        <div class="cake__actions">
+          <button class="cake__help" id="micBtn" type="button">…y sopla las velas</button>
+        </div>
+        <p class="cake__status" id="micStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="wish" id="wish" hidden>
+        <p class="wish__title">¡Feliz cumpleaños, mi amorcito!</p>
+        <p class="wish__text">Que se cumpla todo lo que deseaste. Te amo ❤️</p>
+        <div class="wish__actions">
+          <button class="btn btn--primary" id="openLetter" type="button">Leer la carta completa 💌</button>
+          <button class="btn" id="again" type="button">Ver desde el inicio ↺</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Hecho con amor por Is, para Cami · 23.12.2026</p>
+  </footer>
+
+  <!-- Carta completa -->
+  <dialog class="letter" id="letter" aria-labelledby="letterTitle">
+    <button class="letter__close" id="letterClose" type="button" aria-label="Cerrar la carta">×</button>
+    <div class="letter__scroll">
+      <p class="eyebrow">Edición especial · 20 años</p>
+      <h2 id="letterTitle">¡Feliz cumpleaños número 20, Camila! </h2>
+      <p class="letter__sub">Un pedacito de nuestra historia para celebrar quien eres y todo lo bonito que te espera.</p>
+      <p>Hoy empiezan tus 20, y quiero que sepas que van a ser muy especiales. No solo porque voy a estar a tu lado para cuidarte, amarte y respetarte, sino porque sé que vas a disfrutar muchísimo de tu vida, vas a vivir momentos inolvidables y te esperan experiencias increíbles en esta nueva etapa.</p>
+      <p>Nunca se me va a olvidar el día que me prestaste tus banderas por primera vez... Yo sabía que tú eras la indicada. Desde el día que llegaste a abrazarme en aquel partido de tochito, desde ese momento supe que tú ibas a ser mi novia y la persona más especial de mi vida. Contigo no hacen falta grandes planes para pasarla increíble. Basta una plática, una risa o simplemente caminar juntos para que el día valga la pena.</p>
+      <p>Eres una niña muy inteligente y, en este tiempo que llevo conociéndote, te has demostrado a ti misma todo lo que eres capaz de lograr. Tal vez en la prepa no te gustaba tanto la escuela, pero era simplemente porque todavía no encontrabas algo que te apasionara de verdad. Ahora que sabes muy bien lo que quieres y estás siguiendo tu camino en la psicología, me has mostrado a una Camila diferente: entregada, motivada y feliz con lo que hace. No te imaginas lo orgulloso que estoy de ti y de la mujer en la que te estás convirtiendo.</p>
+      <p>En este año me han pasado muchísimas cosas, pero sin duda lo más valioso de todo has sido tú. Bendito Dios por encontrarnos, bendita la luz por cruzar nuestros caminos y bendita sea tu mamá por haber criado a una niña tan linda y preciosa.</p>
+      <p>Gracias a ti pude conocer lo que es el amor, pude conocer a Camila tal como es: alguien tan linda con todo el mundo, amorosa, que le encanta ayudar a los demás y que, aunque antes te costaba abrirte y mostrar cómo eras, en realidad tiene el corazón más noble que existe.</p>
+      <p>Gracias por quedarte conmigo, mi novia, mi amorcito, mi chiquilla hermosa. Admiro muchísimo quién eres, sé que vas a lograr cosas muy grandes y espero estar contigo celebrando cada una de tus metas. Tienes totalmente mi apoyo en cada decisión que te propongas; siempre voy a estar para ti en las buenas y en las malas, porque te amo con todo mi corazón.</p>
+      <blockquote>“Esto apenas es el comienzo. Gracias por llegar a mi vida y enseñarme lo bonito que es amar. ¡Felices 20, Cami! ❤️”</blockquote>
+      <p class="letter__sign">Con todo mi amor,<span>Is</span></p>
+    </div>
+  </dialog>
+
+  <!-- Visor de fotos -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lightbox__close" type="button" aria-label="Cerrar la foto">×</button>
+  </div>
+
+</body>
+</html>
