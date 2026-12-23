@@ -17,13 +17,25 @@
 
   // Siempre empezar desde la portada, salvo que el navegador (p. ej. Safari en iPhone) recargue la pestaña a medio recorrido
   var RESUME_KEY = 'cami-scroll';
+  var RESUME_MAX_AGE = 10 * 60 * 1000;
   var resumeY = 0;
   try { resumeY = parseInt(sessionStorage.getItem(RESUME_KEY), 10) || 0; } catch (e) { /* sin sessionStorage */ }
+  if (!resumeY) {
+    try {
+      var savedScroll = JSON.parse(localStorage.getItem(RESUME_KEY) || 'null');
+      if (savedScroll && Date.now() - savedScroll.t < RESUME_MAX_AGE) { resumeY = savedScroll.y || 0; }
+    } catch (e) { /* sin localStorage */ }
+  }
   var canSave = false;
   var saveTimer = 0;
   function saveScroll() {
-    try { sessionStorage.setItem(RESUME_KEY, String(Math.round(window.pageYOffset))); } catch (e) { /* sin sessionStorage */ }
+    if (!canSave) { return; }
+    var y = Math.round(window.pageYOffset);
+    try { sessionStorage.setItem(RESUME_KEY, String(y)); } catch (e) { /* sin sessionStorage */ }
+    try { localStorage.setItem(RESUME_KEY, JSON.stringify({ y: y, t: Date.now() })); } catch (e) { /* sin localStorage */ }
   }
+  window.addEventListener('pagehide', saveScroll);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { saveScroll(); } });
 
   if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
   window.scrollTo(0, 0);
@@ -119,7 +131,7 @@
     root.style.setProperty('--scroll', max > 0 ? (window.pageYOffset / max).toFixed(4) : 0);
     if (canSave) {
       clearTimeout(saveTimer);
-      saveTimer = setTimeout(saveScroll, 250);
+      saveTimer = setTimeout(saveScroll, 150);
     }
 
     tracked.forEach(function (el) {
@@ -261,7 +273,7 @@
     var heart = new Path2D('M0 -0.25 C-0.1 -0.5 -0.5 -0.5 -0.5 -0.15 C-0.5 0.1 -0.25 0.28 0 0.48 C0.25 0.28 0.5 0.1 0.5 -0.15 C0.5 -0.5 0.1 -0.5 0 -0.25 Z');
 
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 900 ? 1.5 : 2);
       W = window.innerWidth;
       H = window.innerHeight;
       canvas.width = Math.round(W * dpr);
@@ -441,26 +453,6 @@
       }
       lastTime = t;
     });
-
-    // Descarga la canción completa una sola vez y la reproduce desde memoria
-    if (window.fetch && window.URL && URL.createObjectURL) {
-      fetch(audio.getAttribute('src'))
-        .then(function (r) { return r.ok ? r.blob() : Promise.reject(r.status); })
-        .then(function (blob) {
-          var url = URL.createObjectURL(blob);
-          var playing = !audio.paused;
-          var t = audio.currentTime;
-          var swap = function () {
-            audio.removeEventListener('loadedmetadata', swap);
-            if (t > 0) { try { audio.currentTime = t; } catch (e) { /* sin seek */ } }
-            lastTime = t;
-            if (playing) { audio.play().catch(function () {}); }
-          };
-          audio.addEventListener('loadedmetadata', swap);
-          audio.src = url;
-        })
-        .catch(function () { /* se queda usando el archivo por red */ });
-    }
 
     function fade(to, ms, done) {
       cancelAnimationFrame(fadeId);

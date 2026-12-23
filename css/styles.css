@@ -1968,6 +1968,34 @@ p { margin: 0 0 1em; }
 }
 
 /* =========================================================
+   Celular: versión ligera para que el navegador no se quede
+   sin memoria y recargue la página
+   ========================================================= */
+
+@media (max-width: 899px), (hover: none) and (pointer: coarse) {
+  .js .reveal[data-reveal="blur"] { filter: none; }
+  .music,
+  .step__card,
+  .lightbox,
+  .letter::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .music { background: rgba(255, 250, 246, .96); }
+  .step__card { background: rgba(255, 250, 246, .96); }
+  .hs__track { will-change: auto; }
+
+  .luz__rays { display: none; }
+  .luz__glow {
+    background: radial-gradient(circle at 50% 50%, rgba(255, 214, 160, .45) 0%, rgba(236, 150, 140, .2) 30%, rgba(27, 17, 21, 0) 65%);
+  }
+  .luz__line {
+    filter: none;
+    text-shadow: 0 2px 12px rgba(27, 17, 21, .6);
+  }
+
+  .rc__bg { display: none !important; }
+  .rc__photo { background: linear-gradient(var(--wine-deep), var(--night)); }
+}
+
+/* =========================================================
    Movimiento reducido
    ========================================================= */
 
