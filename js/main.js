@@ -429,6 +429,39 @@
     window.addEventListener('pagehide', savePosition);
     if (audio.readyState >= 1) { restorePosition(); }
 
+    // Si la canción salta sola al inicio (el navegador desechó lo descargado al hacer scroll), regresa a donde iba
+    var lastTime = 0;
+    audio.addEventListener('timeupdate', function () {
+      var t = audio.currentTime;
+      var dur = audio.duration;
+      var nearEnd = isFinite(dur) && dur - lastTime < 3;
+      if (wanted && !ducked && lastTime > 3 && t < 1.5 && !nearEnd) {
+        try { audio.currentTime = lastTime; } catch (e) { /* sin seek */ }
+        return;
+      }
+      lastTime = t;
+    });
+
+    // Descarga la canción completa una sola vez y la reproduce desde memoria
+    if (window.fetch && window.URL && URL.createObjectURL) {
+      fetch(audio.getAttribute('src'))
+        .then(function (r) { return r.ok ? r.blob() : Promise.reject(r.status); })
+        .then(function (blob) {
+          var url = URL.createObjectURL(blob);
+          var playing = !audio.paused;
+          var t = audio.currentTime;
+          var swap = function () {
+            audio.removeEventListener('loadedmetadata', swap);
+            if (t > 0) { try { audio.currentTime = t; } catch (e) { /* sin seek */ } }
+            lastTime = t;
+            if (playing) { audio.play().catch(function () {}); }
+          };
+          audio.addEventListener('loadedmetadata', swap);
+          audio.src = url;
+        })
+        .catch(function () { /* se queda usando el archivo por red */ });
+    }
+
     function fade(to, ms, done) {
       cancelAnimationFrame(fadeId);
       var from = audio.volume;
